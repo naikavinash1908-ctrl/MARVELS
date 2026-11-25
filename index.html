@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="avengers">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marvel 3D Command Center & Color Palettes</title>
+  <link rel="stylesheet" href="marvel-theme-3d.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       3D TOPBAR HUD & THEME SWITCHER
+       ====================================================================== -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="marvel-badge-3d">MARVEL</span>
+      <h1>TACTICAL HUD 3D</h1>
+    </div>
+
+    <nav>
+      <a href="#dashboard" class="active" data-tab="dashboard">DASHBOARD</a>
+      <a href="#database" data-tab="database">HEROES</a>
+      <a href="#team" data-tab="team">SQUAD</a>
+      <a href="#battle" data-tab="battle">BATTLE SIM</a>
+      <a href="#palettes" data-tab="palettes">COLOR PALETTES</a>
+    </nav>
+
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <div class="theme-picker-wrap">
+        <span class="theme-label">PALETTE:</span>
+        <select id="themeSelect" class="theme-select"></select>
+      </div>
+      <button id="soundToggleBtn" class="btn" style="padding: 6px 12px; font-size: 0.75rem;">AUDIO: ON</button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       PAGE 1: 3D HOLOGRAPHIC DASHBOARD & 3D EARTH GLOBE
+       ====================================================================== -->
+  <main id="section-dashboard" class="app-section dashboard">
+    <h1 class="dashboard-title">GLOBAL DEFENSE GRID</h1>
+    <div class="dashboard-sub">ORBITAL SCANNER & TACTICAL PROTOCOL ONLINE</div>
+
+    <!-- 3D Earth Globe Stage with Holographic Projector -->
+    <div class="earth-stage">
+      <div class="holo-base"></div>
+      <div class="holo-cone"></div>
+
+      <div class="earth-wrap">
+        <div class="earth"></div>
+        <div class="earth-ring"></div>
+        <div class="earth-ring-tilted"></div>
+        <!-- Pinging threat marker -->
+        <div class="threat-target-ping" style="top: 35%; left: 60%;"></div>
+        <div class="threat-target-ping" style="top: 65%; left: 32%;"></div>
+      </div>
+    </div>
+
+    <!-- Status indicator pill with 3D bevel -->
+    <div class="threat-pill">
+      <span class="status-dot"></span>
+      <span>SECTOR 4: CHITAURI INVASION MONITORED</span>
+    </div>
+
+    <!-- Quick 3D Navigation Action Buttons -->
+    <div class="dashboard-buttons">
+      <button class="btn" data-tab="database">EXPLORE HERO ARCHIVE</button>
+      <button class="btn btn-orange" data-tab="team">ASSEMBLE SQUAD</button>
+      <button class="btn btn-red" data-tab="battle">LAUNCH COMBAT SIM</button>
+      <button class="btn btn-gold" data-tab="palettes">PALETTE SYSTEM</button>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       PAGE 2: 3D HERO DATABASE CARDS
+       ====================================================================== -->
+  <section id="section-database" class="app-section page" style="display: none;">
+    <h1 class="page-title">S.H.I.E.L.D. HERO ARCHIVE</h1>
+    <div class="page-sub">BIOMETRIC EVALUATION & POWER READOUTS</div>
+
+    <!-- Category Filter Chips -->
+    <div class="card-filter-bar">
+      <button class="filter-chip active" data-filter="all">ALL OPERATIVES</button>
+      <button class="filter-chip" data-filter="tech">TECH</button>
+      <button class="filter-chip" data-filter="enhanced">ENHANCED</button>
+      <button class="filter-chip" data-filter="cosmic">COSMIC</button>
+      <button class="filter-chip" data-filter="mystic">MYSTIC</button>
+      <button class="filter-chip" data-filter="street">STREET</button>
+    </div>
+
+    <!-- Dynamic 3D Card Grid -->
+    <div id="databaseCardGrid" class="card-grid"></div>
+  </section>
+
+  <!-- ======================================================================
+       PAGE 3: 3D TEAM BUILDER & SQUAD FORMATION
+       ====================================================================== -->
+  <section id="section-team" class="app-section page" style="display: none;">
+    <h1 class="page-title">AVENGERS SQUAD FORMATION</h1>
+    <div class="page-sub">RECRUIT UP TO 5 OPERATIVES TO ESTABLISH DEFENSE SYNERGY</div>
+
+    <!-- Live Tactical Summary Box -->
+    <div class="team-summary">
+      DEPLOYED SQUAD: <strong id="selectedCount">3</strong> / 5 UNITS &nbsp;|&nbsp;
+      COMBAT RATING: <strong id="teamTotalPower">92 / 100</strong> &nbsp;|&nbsp;
+      TACTICAL SYNERGY: <strong id="teamSynergy">+25%</strong>
+    </div>
+
+    <!-- Selectable 3D Card Grid -->
+    <div id="teamCardGrid" class="card-grid"></div>
+
+    <div class="team-actions">
+      <button class="btn btn-orange" onclick="showTab('battle')">PROCEED TO BATTLE COMMAND</button>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PAGE 4: 3D BATTLE COMMAND & TACTICAL LOGS
+       ====================================================================== -->
+  <section id="section-battle" class="app-section page" style="display: none;">
+    <h1 class="page-title">TACTICAL INVASION SIMULATOR</h1>
+    <div class="page-sub">SELECT INCURSION THREAT & EXECUTE COMBAT SIMULATION</div>
+
+    <!-- 3D Threat Selection Cards -->
+    <div class="threat-selector">
+      <div class="threat-btn" data-level="low">
+        <h3>CHITAURI</h3>
+        <p>LEVEL 1: ORBITAL PROBES</p>
+      </div>
+      <div class="threat-btn active" data-level="medium">
+        <h3>ULTRON</h3>
+        <p>LEVEL 2: DRONE SWARM</p>
+      </div>
+      <div class="threat-btn" data-level="omega">
+        <h3>THANOS</h3>
+        <p>LEVEL 3: OMEGA ASSAULT</p>
+      </div>
+    </div>
+
+    <!-- Tactical 3D HUD Grid -->
+    <div class="battle-layout">
+      <!-- Left HUD: Roster & Deployment Controls -->
+      <div class="panel">
+        <h2>
+          <span>DEPLOYED SQUAD</span>
+          <span style="color: var(--primary); font-size: 0.75rem;">ONLINE</span>
+        </h2>
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">
+          Active tactical units synced via encrypted Stark Satellite uplink:
+        </p>
+        <div id="battleTeamRoster" class="team-roster"></div>
+
+        <div style="margin-top: 30px; text-align: center;">
+          <button id="launchBattleBtn" class="btn btn-red" style="width: 100%; padding: 14px 20px;">
+            EXECUTE COMBAT PROTOCOL
+          </button>
+        </div>
+      </div>
+
+      <!-- Right HUD: Tactical Telemetry & Output -->
+      <div class="panel">
+        <h2>
+          <span>TACTICAL TELEMETRY</span>
+          <span style="color: var(--secondary); font-size: 0.75rem;">LOG RUNNING</span>
+        </h2>
+        <div id="battleLog" class="log">
+          <div class="line info"><span class="timestamp">[00:00]</span> SYSTEM READY. STANDING BY FOR ENGAGEMENT ORDER.</div>
+        </div>
+
+        <!-- 3D Popover Mission Outcome -->
+        <div id="missionStatus" class="mission-status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PAGE 5: MARVEL COLOR COMBINATION & 3D DESIGN TOKENS EXPLORER
+       ====================================================================== -->
+  <section id="section-palettes" class="app-section page" style="display: none;">
+    <h1 class="page-title">MARVEL COLOR COMBINATIONS</h1>
+    <div class="page-sub">CLICK ANY PALETTE TO APPLY THE THEME & 3D SPECULAR HIGHLIGHTS</div>
+
+    <div class="palette-grid">
+      <!-- 1. Avengers Classic -->
+      <div class="palette-card active" data-theme-id="avengers" onclick="setTheme('avengers')">
+        <div class="palette-header">
+          <span class="palette-name">Avengers Tech HUD</span>
+          <span class="specialty-tag">DEFAULT</span>
+        </div>
+        <div class="swatches-row">
+          <div class="swatch-color" style="background: #00e5ff;">Cyan</div>
+          <div class="swatch-color" style="background: #ff6a00;">Orange</div>
+          <div class="swatch-color" style="background: #ff2d2d;">Red</div>
+          <div class="swatch-color" style="background: #ffc107; color: #000;">Gold</div>
+        </div>
+        <div class="palette-details">High-tech cyan arc glows, Stark repulsor orange and combat alert red.</div>
+      </div>
+
+      <!-- 2. Iron Man -->
+      <div class="palette-card" data-theme-id="ironman" onclick="setTheme('ironman')">
+        <div class="palette-header">
+          <span class="palette-name">Iron Man MK 85</span>
+          <span class="specialty-tag">HOT ROD</span>
+        </div>
+        <div class="swatches-row">
+          <div class="swatch-color" style="background: #ff2a3a;">Candy Red</div>
+          <div class="swatch-color" style="background: #ffd700; color: #000;">Titan Gold</div>
+          <div class="swatch-color" style="background: #00f0ff; color: #000;">Arc Cyan</div>
+          <div class="swatch-color" style="background: #210a0c;">Obsidian</div>
+        </div>
+        <div class="palette-details">Candy apple hot-rod red, titanium gold armor plates and unibeam cyan.</div>
+      </div>
+
+      <!-- 3. Captain America -->
+      <div class="palette-card" data-theme-id="captain" onclick="setTheme('captain')">
+        <div class="palette-header">
+          <span class="palette-name">Captain America</span>
+          <span class="specialty-tag">VIBRANIUM</span>
+        </div>
+        <div class="swatches-row">
+          <div class="swatch-color" style="background: #2563eb;">Cobalt</div>
+          <div class="swatch-color" style="background: #dc2626;">Shield Red</div>
+          <div class="swatch-color" style="background: #f8fafc; color: #000;">Star White</div>
+          <div class="swatch-color" style="background: #040914;">Navy</div>
+        </div>
+        <div class="palette-details">Patriot cobalt blue, star-spangled shield red, and pristine vibranium star silver.</div>
+      </div>
+
+      <!-- 4. Thor -->
+      <div class="palette-card" data-theme-id="thor" onclick="setTheme('thor')">
+        <div class="palette-header">
+          <span class="palette-name">Thor God of Thunder</span>
+          <span class="specialty-tag">BIFROST</span>
+        </div>
+        <div class="swatches-row">
+          <div class="swatch-color" style="background: #38bdf8; color: #000;">Lightning</div>
+          <div class="swatch-color" style="background: #fbbf24; color: #000;">Asgard Gold</div>
+          <div class="swatch-color" style="background: #818cf8;">Cosmic</div>
+          <div class="swatch-color" style="background: #050b18;">Void</div>
+        </div>
+        <div class="palette-details">Bifrost lightning sky blue, celestial Asgardian gold, and Mjolnir thunder flash.</div>
+      </div>
+
+      <!-- 5. Hulk -->
+      <div class="palette-card" data-theme-id="hulk" onclick="setTheme('hulk')">
+        <div class="palette-header">
+          <span class="palette-name">Incredible Hulk</span>
+          <span class="specialty-tag">GAMMA</span>
+        </div>
+        <div class="swatches-row">
+          <div class="swatch-color" style="background: #00ff66; color: #000;">Toxic Lime</div>
+          <div class="swatch-color" style="background: #10b981;">Gamma Ray</div>
+          <div class="swatch-color" style="background: #a855f7;">Hulk Purple</div>
+          <div class="swatch-color" style="background: #030d07;">Deep Dark</div>
+        </div>
+        <div class="palette-details">Radioactive gamma emerald, neon toxic green surges, and gladiator purple shorts.</div>
+      </div>
+
+      <!-- 6. Thanos -->
+      <div class="palette-card" data-theme-id="thanos" onclick="setTheme('thanos')">
+        <div class="palette-header">
+          <span class="palette-name">Thanos Infinity</span>
+          <span class="specialty-tag">TITAN</span>
+        </div>
+        <div class="swatches-row">
+          <div class="swatch-color" style="background: #a855f7;">Power Purple</div>
+          <div class="swatch-color" style="background: #f59e0b; color: #000;">Gauntlet Gold</div>
+          <div class="swatch-color" style="background: #ef4444;">Reality Red</div>
+          <div class="swatch-color" style="background: #06b6d4; color: #000;">Space Blue</div>
+        </div>
+        <div class="palette-details">Titan armor purple, Infinity Gauntlet forged gold, and multi-stone cosmic refraction.</div>
+      </div>
+
+      <!-- 7. Black Panther -->
+      <div class="palette-card" data-theme-id="panther" onclick="setTheme('panther')">
+        <div class="palette-header">
+          <span class="palette-name">Black Panther</span>
+          <span class="specialty-tag">WAKANDA</span>
+        </div>
+        <div class="swatches-row">
+          <div class="swatch-color" style="background: #c084fc; color: #000;">Kinetic Glow</div>
+          <div class="swatch-color" style="background: #9333ea;">Bast Purple</div>
+          <div class="swatch-color" style="background: #e2e8f0; color: #000;">Silver Weave</div>
+          <div class="swatch-color" style="background: #07070d;">Stealth</div>
+        </div>
+        <div class="palette-details">Vibranium kinetic absorption purple, Panther habit stealth black, and woven silver claws.</div>
+      </div>
+
+      <!-- 8. Doctor Strange -->
+      <div class="palette-card" data-theme-id="strange" onclick="setTheme('strange')">
+        <div class="palette-header">
+          <span class="palette-name">Doctor Strange</span>
+          <span class="specialty-tag">MYSTIC</span>
+        </div>
+        <div class="swatches-row">
+          <div class="swatch-color" style="background: #f97316;">Eldritch</div>
+          <div class="swatch-color" style="background: #10b981;">Time Stone</div>
+          <div class="swatch-color" style="background: #dc2626;">Cloak Red</div>
+          <div class="swatch-color" style="background: #0d0803;">Sanctum</div>
+        </div>
+        <div class="palette-details">Eldritch spark orange, Eye of Agamotto time stone green, and Cloak of Levitation crimson.</div>
+      </div>
+
+      <!-- 9. Spider-Man -->
+      <div class="palette-card" data-theme-id="spiderman" onclick="setTheme('spiderman')">
+        <div class="palette-header">
+          <span class="palette-name">Spider-Man Web-Tech</span>
+          <span class="specialty-tag">QUEENS</span>
+        </div>
+        <div class="swatches-row">
+          <div class="swatch-color" style="background: #ef4444;">Web Crimson</div>
+          <div class="swatch-color" style="background: #3b82f6;">Stark Blue</div>
+          <div class="swatch-color" style="background: #fbbf24; color: #000;">Iron Spider</div>
+          <div class="swatch-color" style="background: #0c0509;">Alley Dark</div>
+        </div>
+        <div class="palette-details">High-contrast web crimson, Stark tech cobalt, and Iron Spider nano-gold accents.</div>
+      </div>
+
+      <!-- 10. Scarlet Witch -->
+      <div class="palette-card" data-theme-id="scarlet" onclick="setTheme('scarlet')">
+        <div class="palette-header">
+          <span class="palette-name">Scarlet Witch</span>
+          <span class="specialty-tag">CHAOS</span>
+        </div>
+        <div class="swatches-row">
+          <div class="swatch-color" style="background: #e11d48;">Chaos Crimson</div>
+          <div class="swatch-color" style="background: #fb7185; color: #000;">Hex Energy</div>
+          <div class="swatch-color" style="background: #881337;">Darkhold</div>
+          <div class="swatch-color" style="background: #0d0206;">Void</div>
+        </div>
+        <div class="palette-details">Chaos magic crimson, telekinetic hex energy pink, and Darkhold obsidian shadows.</div>
+      </div>
+
+      <!-- 11. Marvel Comics Classic -->
+      <div class="palette-card" data-theme-id="marvel-classic" onclick="setTheme('marvel-classic')">
+        <div class="palette-header">
+          <span class="palette-name">Marvel Comics Iconic</span>
+          <span class="specialty-tag">OFFICIAL</span>
+        </div>
+        <div class="swatches-row">
+          <div class="swatch-color" style="background: #ed1d24;">Marvel Red</div>
+          <div class="swatch-color" style="background: #ffffff; color: #000;">Bold White</div>
+          <div class="swatch-color" style="background: #ffcc00; color: #000;">Comic Gold</div>
+          <div class="swatch-color" style="background: #080304;">Ink Black</div>
+        </div>
+        <div class="palette-details">Official Marvel brand red, crisp comic lettering white, and retro halftone inks.</div>
+      </div>
+    </div>
+  </section>
+
+  <script src="marvel-app.js"></script>
+</body>
+</html>
