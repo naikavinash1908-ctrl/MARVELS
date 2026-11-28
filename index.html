@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Marvel 3D Command Center & Color Palettes</title>
+  <title>Marvel 3D Command Center & Superhero Themes</title>
   <link rel="stylesheet" href="marvel-theme-3d.css">
 </head>
-<body>
+<body class="page-dashboard">
 
   <!-- ======================================================================
-       3D TOPBAR HUD & THEME SWITCHER
+       3D TOPBAR HUD
        ====================================================================== -->
   <header class="topbar">
     <div class="topbar-brand">
       <span class="marvel-badge-3d">MARVEL</span>
-      <h1>TACTICAL HUD 3D</h1>
+      <h1>TACTICAL COMMAND 3D</h1>
     </div>
 
     <nav>
-      <a href="#dashboard" class="active" data-tab="dashboard">DASHBOARD</a>
-      <a href="#database" data-tab="database">HEROES</a>
-      <a href="#team" data-tab="team">SQUAD</a>
-      <a href="#battle" data-tab="battle">BATTLE SIM</a>
-      <a href="#palettes" data-tab="palettes">COLOR PALETTES</a>
+      <a class="active" data-tab="dashboard" onclick="showTab('dashboard')">GLOBAL DEFENSE</a>
+      <a data-tab="database" onclick="showTab('database')">HERO ARCHIVE</a>
+      <a data-tab="team" onclick="showTab('team')">SQUAD ASSEMBLE</a>
+      <a data-tab="battle" onclick="showTab('battle')">3D BATTLE ARENA</a>
+      <a data-tab="palettes" onclick="showTab('palettes')">COLOR PALETTES</a>
     </nav>
 
     <div style="display: flex; align-items: center; gap: 12px;">
@@ -35,153 +35,208 @@
   </header>
 
   <!-- ======================================================================
-       PAGE 1: 3D HOLOGRAPHIC DASHBOARD & 3D EARTH GLOBE
+       PAGE 1: 3D ROTATING GLOBE WITH REAL SPACE BACKGROUND & THREAT AREAS
        ====================================================================== -->
   <main id="section-dashboard" class="app-section dashboard">
-    <h1 class="dashboard-title">GLOBAL DEFENSE GRID</h1>
-    <div class="dashboard-sub">ORBITAL SCANNER & TACTICAL PROTOCOL ONLINE</div>
+    <!-- Real Space Background (Nebulae, Stars & Cosmic Dust) -->
+    <div class="dashboard-space-bg"></div>
 
-    <!-- 3D Earth Globe Stage with Holographic Projector -->
-    <div class="earth-stage">
-      <div class="holo-base"></div>
-      <div class="holo-cone"></div>
+    <div class="dashboard-content-wrap">
+      <h1 class="dashboard-title">EARTH DEFENSE GRID</h1>
+      <div class="dashboard-sub">ORBITAL SCANNER • CLICK THREAT AREA TO LOCK TELEMETRY</div>
 
-      <div class="earth-wrap">
-        <div class="earth"></div>
-        <div class="earth-ring"></div>
-        <div class="earth-ring-tilted"></div>
-        <!-- Pinging threat marker -->
-        <div class="threat-target-ping" style="top: 35%; left: 60%;"></div>
-        <div class="threat-target-ping" style="top: 65%; left: 32%;"></div>
+      <!-- Globe & Interactive Threat Telemetry Container -->
+      <div class="earth-threat-container">
+        <!-- 3D Earth Globe Stage -->
+        <div class="earth-stage">
+          <div class="holo-base"></div>
+          <div class="holo-cone"></div>
+
+          <div class="earth-wrap">
+            <div class="earth"></div>
+            <div class="earth-ring"></div>
+            <div class="earth-ring-tilted"></div>
+
+            <!-- Pinned Threat Area Markers on Globe -->
+            <!-- 1. New York -->
+            <div class="threat-marker-pin" style="top: 32%; left: 36%;" onclick="selectThreatArea('newyork')">
+              <div class="threat-ping-core"></div>
+              <div class="threat-ping-label">NYC • CHITAURI</div>
+            </div>
+
+            <!-- 2. Sokovia -->
+            <div class="threat-marker-pin" style="top: 28%; left: 58%;" onclick="selectThreatArea('sokovia')">
+              <div class="threat-ping-core"></div>
+              <div class="threat-ping-label">SOKOVIA • ULTRON</div>
+            </div>
+
+            <!-- 3. Wakanda -->
+            <div class="threat-marker-pin" style="top: 60%; left: 62%;" onclick="selectThreatArea('wakanda')">
+              <div class="threat-ping-core" style="background: #a855f7; box-shadow: 0 0 16px #a855f7;"></div>
+              <div class="threat-ping-label" style="border-color: #a855f7; color: #c084fc;">WAKANDA • THANOS</div>
+            </div>
+
+            <!-- 4. London -->
+            <div class="threat-marker-pin" style="top: 24%; left: 48%;" onclick="selectThreatArea('london')">
+              <div class="threat-ping-core" style="background: #38bdf8; box-shadow: 0 0 16px #38bdf8;"></div>
+              <div class="threat-ping-label" style="border-color: #38bdf8; color: #38bdf8;">LONDON • CONVERGENCE</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Threat Telemetry HUD Card -->
+        <div id="threatHudCard" class="threat-hud-card"></div>
       </div>
-    </div>
 
-    <!-- Status indicator pill with 3D bevel -->
-    <div class="threat-pill">
-      <span class="status-dot"></span>
-      <span>SECTOR 4: CHITAURI INVASION MONITORED</span>
-    </div>
+      <!-- Quick Action Navigation -->
+      <div class="dashboard-buttons">
+        <button class="btn" onclick="showTab('database')">EXPLORE HERO DOSSIERS</button>
+        <button class="btn btn-orange" onclick="showTab('team')">ASSEMBLE AVENGERS SQUAD</button>
+        <button class="btn btn-red" onclick="showTab('battle')">LAUNCH 3D BATTLE ARENA</button>
+      </div>
 
-    <!-- Quick 3D Navigation Action Buttons -->
-    <div class="dashboard-buttons">
-      <button class="btn" data-tab="database">EXPLORE HERO ARCHIVE</button>
-      <button class="btn btn-orange" data-tab="team">ASSEMBLE SQUAD</button>
-      <button class="btn btn-red" data-tab="battle">LAUNCH COMBAT SIM</button>
-      <button class="btn btn-gold" data-tab="palettes">PALETTE SYSTEM</button>
+      <!-- DOWNSIDE OF PAGE 1: CONTINUOUS 3D MOVING MARVEL CHARACTERS -->
+      <div class="marquee-container">
+        <div class="marquee-header">
+          <div class="title">
+            <span class="comic-burst">OPERATIVE ROSTER</span>
+            <span>ACTIVE AVENGERS IN THE FIELD (HOVER TO PAUSE • CLICK TO INSPECT)</span>
+          </div>
+        </div>
+        <div id="marqueeTrack" class="marquee-track"></div>
+      </div>
     </div>
   </main>
 
   <!-- ======================================================================
-       PAGE 2: 3D HERO DATABASE CARDS
+       PAGE 2: HERO ARCHIVE (Marvel Comic Page Background & Vector Portraits)
        ====================================================================== -->
   <section id="section-database" class="app-section page" style="display: none;">
-    <h1 class="page-title">S.H.I.E.L.D. HERO ARCHIVE</h1>
-    <div class="page-sub">BIOMETRIC EVALUATION & POWER READOUTS</div>
+    <div style="text-align: center; margin-bottom: 12px;">
+      <span class="comic-burst red">S.H.I.E.L.D. CLASSIFIED</span>
+    </div>
+    <h1 class="page-title">MARVEL HERO ARCHIVE</h1>
+    <div class="page-sub">BIOMETRIC COMBAT PROFILES & SIGNATURE ABILITIES</div>
 
-    <!-- Category Filter Chips -->
     <div class="card-filter-bar">
-      <button class="filter-chip active" data-filter="all">ALL OPERATIVES</button>
-      <button class="filter-chip" data-filter="tech">TECH</button>
-      <button class="filter-chip" data-filter="enhanced">ENHANCED</button>
-      <button class="filter-chip" data-filter="cosmic">COSMIC</button>
-      <button class="filter-chip" data-filter="mystic">MYSTIC</button>
-      <button class="filter-chip" data-filter="street">STREET</button>
+      <button class="filter-chip active" onclick="setFilter('all', this)">ALL OPERATIVES</button>
+      <button class="filter-chip" onclick="setFilter('tech', this)">TECH</button>
+      <button class="filter-chip" onclick="setFilter('enhanced', this)">ENHANCED</button>
+      <button class="filter-chip" onclick="setFilter('cosmic', this)">COSMIC</button>
+      <button class="filter-chip" onclick="setFilter('mystic', this)">MYSTIC</button>
+      <button class="filter-chip" onclick="setFilter('street', this)">STREET</button>
     </div>
 
-    <!-- Dynamic 3D Card Grid -->
     <div id="databaseCardGrid" class="card-grid"></div>
   </section>
 
   <!-- ======================================================================
-       PAGE 3: 3D TEAM BUILDER & SQUAD FORMATION
+       PAGE 3: SQUAD ASSEMBLE (Team Builder with Synergy)
        ====================================================================== -->
   <section id="section-team" class="app-section page" style="display: none;">
-    <h1 class="page-title">AVENGERS SQUAD FORMATION</h1>
-    <div class="page-sub">RECRUIT UP TO 5 OPERATIVES TO ESTABLISH DEFENSE SYNERGY</div>
+    <div style="text-align: center; margin-bottom: 12px;">
+      <span class="comic-burst">AVENGERS ASSEMBLE!</span>
+    </div>
+    <h1 class="page-title">SQUAD FORMATION PROTOCOL</h1>
+    <div class="page-sub">SELECT UP TO 5 OPERATIVES TO DEPLOY TO THE 3D BATTLE ARENA</div>
 
-    <!-- Live Tactical Summary Box -->
     <div class="team-summary">
-      DEPLOYED SQUAD: <strong id="selectedCount">3</strong> / 5 UNITS &nbsp;|&nbsp;
-      COMBAT RATING: <strong id="teamTotalPower">92 / 100</strong> &nbsp;|&nbsp;
-      TACTICAL SYNERGY: <strong id="teamSynergy">+25%</strong>
+      ACTIVE SQUAD: <strong id="selectedCount">4</strong> / 5 OPERATIVES &nbsp;|&nbsp;
+      COMBAT POWER: <strong id="teamTotalPower">94 / 100</strong> &nbsp;|&nbsp;
+      TACTICAL SYNERGY: <strong id="teamSynergy">+45% BONUS</strong>
     </div>
 
-    <!-- Selectable 3D Card Grid -->
     <div id="teamCardGrid" class="card-grid"></div>
 
     <div class="team-actions">
-      <button class="btn btn-orange" onclick="showTab('battle')">PROCEED TO BATTLE COMMAND</button>
+      <button class="btn btn-orange" onclick="showTab('battle')">PROCEED TO 3D BATTLE ARENA</button>
     </div>
   </section>
 
   <!-- ======================================================================
-       PAGE 4: 3D BATTLE COMMAND & TACTICAL LOGS
+       PAGE 4: 3D ISOMETRIC HOLOGRAPHIC BATTLE ARENA
        ====================================================================== -->
   <section id="section-battle" class="app-section page" style="display: none;">
-    <h1 class="page-title">TACTICAL INVASION SIMULATOR</h1>
-    <div class="page-sub">SELECT INCURSION THREAT & EXECUTE COMBAT SIMULATION</div>
+    <div style="text-align: center; margin-bottom: 8px;">
+      <span class="comic-burst red">OMEGA LEVEL COMBAT</span>
+    </div>
+    <h1 class="page-title">3D HOLOGRAPHIC BATTLE ARENA</h1>
+    <div class="page-sub">REAL-TIME TACTICAL SIMULATION • FIRE HERO ATTACKS BELOW</div>
 
-    <!-- 3D Threat Selection Cards -->
-    <div class="threat-selector">
-      <div class="threat-btn" data-level="low">
-        <h3>CHITAURI</h3>
-        <p>LEVEL 1: ORBITAL PROBES</p>
-      </div>
-      <div class="threat-btn active" data-level="medium">
-        <h3>ULTRON</h3>
-        <p>LEVEL 2: DRONE SWARM</p>
-      </div>
-      <div class="threat-btn" data-level="omega">
-        <h3>THANOS</h3>
-        <p>LEVEL 3: OMEGA ASSAULT</p>
+    <!-- 3D Holographic Battle Arena Stage -->
+    <div id="battleArena" class="battle-arena-3d">
+      <div class="battle-floor-grid"></div>
+
+      <div class="battle-stage-row">
+        <!-- Heroes Squad Lineup (Left) -->
+        <div id="heroesBattleSquad" class="heroes-battle-squad"></div>
+
+        <!-- Center Clash Indicator -->
+        <div class="versus-clash-zone">
+          <div class="versus-badge">VS</div>
+          <div style="font-size: 0.68rem; letter-spacing: 2px; color: var(--primary);">ENERGY CLASH</div>
+        </div>
+
+        <!-- Enemy Boss (Right) -->
+        <div class="enemy-boss-container">
+          <div id="bossCard" class="boss-card">
+            <div id="bossPortrait" class="portrait"></div>
+            <div id="bossName" class="name">THANOS</div>
+            <div class="boss-hp-label">
+              <span>HOSTILE HP</span>
+              <span id="bossHpVal">12000 / 12000 HP</span>
+            </div>
+            <div class="boss-hp-meter">
+              <span id="bossHpFill" style="width: 100%;"></span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Tactical 3D HUD Grid -->
-    <div class="battle-layout">
-      <!-- Left HUD: Roster & Deployment Controls -->
-      <div class="panel">
-        <h2>
-          <span>DEPLOYED SQUAD</span>
-          <span style="color: var(--primary); font-size: 0.75rem;">ONLINE</span>
-        </h2>
-        <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">
-          Active tactical units synced via encrypted Stark Satellite uplink:
-        </p>
-        <div id="battleTeamRoster" class="team-roster"></div>
+    <!-- 3D Tactical Attack Action Buttons Deck -->
+    <div class="battle-actions-deck">
+      <button class="battle-action-btn" onclick="executeAttack('Repulsor Blast')">
+        <span>💥</span> REPULSOR BEAM (IRON MAN)
+      </button>
+      <button class="battle-action-btn" onclick="executeAttack('Thunder Strike')">
+        <span>⚡</span> THUNDER STRIKE (THOR)
+      </button>
+      <button class="battle-action-btn" onclick="executeAttack('Shield Ricochet')">
+        <span>🛡️</span> SHIELD RICOCHET (CAPTAIN)
+      </button>
+      <button class="battle-action-btn" onclick="executeAttack('Gamma Smash')">
+        <span>🟢</span> GAMMA SMASH (HULK)
+      </button>
+      <button class="battle-action-btn" onclick="executeAttack('Chaos Magic Hex')">
+        <span>✨</span> CHAOS HEX (SCARLET WITCH)
+      </button>
+    </div>
 
-        <div style="margin-top: 30px; text-align: center;">
-          <button id="launchBattleBtn" class="btn btn-red" style="width: 100%; padding: 14px 20px;">
-            EXECUTE COMBAT PROTOCOL
-          </button>
-        </div>
+    <!-- Tactical Telemetry Logs & Popover Status -->
+    <div class="panel">
+      <h2>
+        <span>TACTICAL ENGAGEMENT TELEMETRY</span>
+        <span style="font-size: 0.75rem; color: var(--primary);">SYSTEM ACTIVE</span>
+      </h2>
+      <div id="battleLog" class="log">
+        <div class="line info"><span class="timestamp">[SYSTEM]</span> 3D HOLOGRAPHIC GRID SYNCED. SQUAD READY FOR ENGAGEMENT.</div>
       </div>
-
-      <!-- Right HUD: Tactical Telemetry & Output -->
-      <div class="panel">
-        <h2>
-          <span>TACTICAL TELEMETRY</span>
-          <span style="color: var(--secondary); font-size: 0.75rem;">LOG RUNNING</span>
-        </h2>
-        <div id="battleLog" class="log">
-          <div class="line info"><span class="timestamp">[00:00]</span> SYSTEM READY. STANDING BY FOR ENGAGEMENT ORDER.</div>
-        </div>
-
-        <!-- 3D Popover Mission Outcome -->
-        <div id="missionStatus" class="mission-status"></div>
-      </div>
+      <div id="missionStatus" class="mission-status"></div>
     </div>
   </section>
 
   <!-- ======================================================================
-       PAGE 5: MARVEL COLOR COMBINATION & 3D DESIGN TOKENS EXPLORER
+       PAGE 5: MARVEL COLOR PALETTES EXPLORER
        ====================================================================== -->
   <section id="section-palettes" class="app-section page" style="display: none;">
+    <div style="text-align: center; margin-bottom: 8px;">
+      <span class="comic-burst">HERO COLOR TOKENS</span>
+    </div>
     <h1 class="page-title">MARVEL COLOR COMBINATIONS</h1>
-    <div class="page-sub">CLICK ANY PALETTE TO APPLY THE THEME & 3D SPECULAR HIGHLIGHTS</div>
+    <div class="page-sub">CLICK ANY PALETTE TO APPLY REAL-TIME 3D SHADERS & NEON GLOWS</div>
 
     <div class="palette-grid">
-      <!-- 1. Avengers Classic -->
       <div class="palette-card active" data-theme-id="avengers" onclick="setTheme('avengers')">
         <div class="palette-header">
           <span class="palette-name">Avengers Tech HUD</span>
@@ -196,7 +251,6 @@
         <div class="palette-details">High-tech cyan arc glows, Stark repulsor orange and combat alert red.</div>
       </div>
 
-      <!-- 2. Iron Man -->
       <div class="palette-card" data-theme-id="ironman" onclick="setTheme('ironman')">
         <div class="palette-header">
           <span class="palette-name">Iron Man MK 85</span>
@@ -211,7 +265,6 @@
         <div class="palette-details">Candy apple hot-rod red, titanium gold armor plates and unibeam cyan.</div>
       </div>
 
-      <!-- 3. Captain America -->
       <div class="palette-card" data-theme-id="captain" onclick="setTheme('captain')">
         <div class="palette-header">
           <span class="palette-name">Captain America</span>
@@ -226,7 +279,6 @@
         <div class="palette-details">Patriot cobalt blue, star-spangled shield red, and pristine vibranium star silver.</div>
       </div>
 
-      <!-- 4. Thor -->
       <div class="palette-card" data-theme-id="thor" onclick="setTheme('thor')">
         <div class="palette-header">
           <span class="palette-name">Thor God of Thunder</span>
@@ -241,7 +293,6 @@
         <div class="palette-details">Bifrost lightning sky blue, celestial Asgardian gold, and Mjolnir thunder flash.</div>
       </div>
 
-      <!-- 5. Hulk -->
       <div class="palette-card" data-theme-id="hulk" onclick="setTheme('hulk')">
         <div class="palette-header">
           <span class="palette-name">Incredible Hulk</span>
@@ -256,7 +307,6 @@
         <div class="palette-details">Radioactive gamma emerald, neon toxic green surges, and gladiator purple shorts.</div>
       </div>
 
-      <!-- 6. Thanos -->
       <div class="palette-card" data-theme-id="thanos" onclick="setTheme('thanos')">
         <div class="palette-header">
           <span class="palette-name">Thanos Infinity</span>
@@ -271,7 +321,6 @@
         <div class="palette-details">Titan armor purple, Infinity Gauntlet forged gold, and multi-stone cosmic refraction.</div>
       </div>
 
-      <!-- 7. Black Panther -->
       <div class="palette-card" data-theme-id="panther" onclick="setTheme('panther')">
         <div class="palette-header">
           <span class="palette-name">Black Panther</span>
@@ -286,7 +335,6 @@
         <div class="palette-details">Vibranium kinetic absorption purple, Panther habit stealth black, and woven silver claws.</div>
       </div>
 
-      <!-- 8. Doctor Strange -->
       <div class="palette-card" data-theme-id="strange" onclick="setTheme('strange')">
         <div class="palette-header">
           <span class="palette-name">Doctor Strange</span>
@@ -301,7 +349,6 @@
         <div class="palette-details">Eldritch spark orange, Eye of Agamotto time stone green, and Cloak of Levitation crimson.</div>
       </div>
 
-      <!-- 9. Spider-Man -->
       <div class="palette-card" data-theme-id="spiderman" onclick="setTheme('spiderman')">
         <div class="palette-header">
           <span class="palette-name">Spider-Man Web-Tech</span>
@@ -316,7 +363,6 @@
         <div class="palette-details">High-contrast web crimson, Stark tech cobalt, and Iron Spider nano-gold accents.</div>
       </div>
 
-      <!-- 10. Scarlet Witch -->
       <div class="palette-card" data-theme-id="scarlet" onclick="setTheme('scarlet')">
         <div class="palette-header">
           <span class="palette-name">Scarlet Witch</span>
@@ -331,7 +377,6 @@
         <div class="palette-details">Chaos magic crimson, telekinetic hex energy pink, and Darkhold obsidian shadows.</div>
       </div>
 
-      <!-- 11. Marvel Comics Classic -->
       <div class="palette-card" data-theme-id="marvel-classic" onclick="setTheme('marvel-classic')">
         <div class="palette-header">
           <span class="palette-name">Marvel Comics Iconic</span>
